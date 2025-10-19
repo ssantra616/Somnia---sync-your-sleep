@@ -1,0 +1,83 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="canvas" id="home">
+  <div class="home-pad">
+
+     <!-- Splash: logo only -->
+    <section class="splash center" data-reveal>
+      <img src="{% static 'images/logo.png' %}" alt="Somnia" class="splash-logo" />
+      <div class="splash-hint"></div>
+    </section>
+
+    <!-- HERO -->
+    <section class="chunk chunk-hero center">
+      <h1 class="hero-title reveal">Sleep, synced to you.</h1>
+      <p class="hero-sub reveal delay-100">Small daily choices. Measurable, compounding benefits.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Section 1 -->
+    <section class="chunk reveal">
+      <h2 class="chunk-title">Sleep is your body’s operating system.</h2>
+      <p class="chunk-text">
+        High-quality sleep restores attention, consolidates memory, and calibrates mood.
+        A single week of short sleep can impair reaction time similar to a 0.08 BAC.
+      </p>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="chunk alt reveal">
+      <h2 class="chunk-title">Tiny levers move big outcomes.</h2>
+      <ul class="bullets">
+        <li>Screens in the last 2 hours can delay melatonin release.</li>
+        <li>Afternoon caffeine shifts REM and fragments sleep.</li>
+        <li>Light evening movement ↑ sleep pressure, ↓ sleep latency.</li>
+      </ul>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="chunk grid-2">
+      <div class="card reveal">
+        <h3>Why Somnia?</h3>
+        <p>Somnia syncs your sleep data from popular platforms like Apple Health to create a personalized nightly routine. It analyzes your sleep patterns, temperature, and environment to provide actionable insights.</p>
+      </div>
+      <div class="card reveal delay-100">
+        <h3>Environment Matters</h3>
+        <p>Cool, dark, and quiet rooms improve deep sleep. Aim for ~65–68°F, blackout curtains, and steady noise.</p>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="chunk stats-row">
+      <div class="stat reveal">
+        <div class="stat-num">7–9h</div>
+        <div class="stat-label">Optimal nightly sleep for most adults</div>
+      </div>
+      <div class="stat reveal delay-100">
+        <div class="stat-num">15–30m</div>
+        <div class="stat-label">Healthy time to fall asleep</div>
+      </div>
+      <div class="stat reveal delay-200">
+        <div class="stat-num">1–2h</div>
+        <div class="stat-label">Avoid screens & caffeine before bed</div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CTA -->
+    <section class="chunk center">
+      <h2 class="chunk-title reveal">Ready to make sleep your unfair advantage?</h2>
+      <a class="cta-btn reveal delay-100" href="{% url 'core:getting_started' %}">Get Started</a>
+    </section>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/home.js' %}"></script>
+{% endblock %}

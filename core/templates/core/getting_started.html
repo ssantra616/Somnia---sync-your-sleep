@@ -1,0 +1,46 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="canvas"><!-- the big purple panel -->
+  <div class="canvas-content">
+
+    <!-- SYNC IT (dropdown) -->
+    <div class="sync-wrap">
+      <button class="start-option start-lg" id="syncBtn" aria-expanded="false" aria-controls="syncMenu" type="button">
+        <span class="start-icon moon-center" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 12.79A9 9 0 0 1 11.21 3 7 7 0 1 0 21 12.79z"/></svg>
+        </span>
+        <span class="start-label">Sync It</span>
+        <span class="caret" aria-hidden="true">▾</span>
+      </button>
+
+      <div id="syncMenu" class="sync-menu" hidden>
+        <label class="sync-item"><input type="checkbox" name="integrations" value="honeywell"><span>HoneyWell Thermostat</span></label>
+        <label class="sync-item"><input type="checkbox" name="integrations" value="alexa"><span>Amazon Alexa</span></label>
+        <label class="sync-item"><input type="checkbox" name="integrations" value="apple_health"><span>Apple Health</span></label>
+        <label class="sync-item"><input type="checkbox" name="integrations" value="samsung_health"><span>Samsung Health</span></label>
+        <label class="sync-item"><input type="checkbox" name="integrations" value="fitbit"><span>Fitbit</span></label>
+        <label class="sync-item"><input type="checkbox" name="integrations" value="google_fit"><span>Google Fit</span></label>
+
+        <div class="sync-actions">
+          <button class="btn-secondary" type="button" id="syncCancel">Cancel</button>
+          <button class="btn-primary" type="button" id="syncApply">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREATE IT -->
+    <a href="{% url 'core:create' %}" class="start-option start-lg">
+      <span class="start-icon moon-center" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 12.79A9 9 0 0 1 11.21 3 7 7 0 1 0 21 12.79z"/></svg>
+      </span>
+      <span class="start-label">Create It</span>
+    </a>
+
+  </div>
+</section>
+
+<script src="{% static 'js/getting_started.js' %}"></script>
+{% endblock %}
+

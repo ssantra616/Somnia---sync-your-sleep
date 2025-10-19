@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Somnia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="{% static 'css/style.css' %}" rel="stylesheet" />
+</head>
+<body class="theme-dark">
+
+  <!-- Dark navigation bar -->
+  <header class="topbar">
+    <div class="nav-wrap">
+      <img src="{% static 'images/logo.png' %}" alt="Somnia" class="nav-logo" />
+      <ul class="nav-links">
+        <li><a href="{% url 'core:home' %}">Home</a></li>
+        <li><a href="{% url 'core:getting_started' %}">Get Started</a></li>
+        <li><a href="{% url 'core:dashboard' %}">Dashboard</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="main-full">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="canvas">
+  <div class="create-wrap">
+
+    <!-- Center card -->
+    <form class="survey-card" aria-labelledby="q1-label">
+      <h1 id="q1-label" class="survey-q">
+        How long does it usually take you<br>
+        to fall asleep after going to bed?
+      </h1>
+
+      <fieldset class="survey-options">
+        <label class="opt">
+          <input type="checkbox" name="sleep_latency" value="10-30">
+          <span>10 – 30 min</span>
+        </label>
+
+        <label class="opt">
+          <input type="checkbox" name="sleep_latency" value="30-60">
+          <span>30 min – 1 hr</span>
+        </label>
+
+        <label class="opt">
+          <input type="checkbox" name="sleep_latency" value="lt-60">
+          <span>&lt; 1 hrs</span>
+        </label>
+      </fieldset>
+    </form>
+
+    <!-- Arrows -->
+    <div class="survey-nav">
+      <button type="button" class="nav-arrow nav-prev" aria-label="Previous question">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+      <button type="button" class="nav-arrow nav-next" aria-label="Next question">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m8.59 16.59 1.41 1.41 6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+      </button>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/create.js' %}"></script>
+{% endblock %}

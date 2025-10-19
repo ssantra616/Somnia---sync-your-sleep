@@ -1,0 +1,147 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="canvas">
+  <div class="dash-wrap">
+
+    <div class="dash-card">
+      <!-- Greeting -->
+      <div class="dash-greet">Hello {{ user_name }},</div>
+
+      <!-- Sleep score -->
+      <div class="dash-score">
+        <h2 class="dash-score-title">Sleep Score</h2>
+        <div class="score-ring"><div class="score-num">{{ sleep_score }}</div></div>
+
+        <div class="dash-metrics">
+          <div class="metric">Average Sleep Daily: {{ avg_sleep }}</div>
+          <div class="metric">Average Temperature Daily: {{ avg_temp }}</div>
+        </div>
+
+        <p class="dash-reco">{{ recommendation }}</p>
+      </div>
+
+      <!-- Mood -->
+      <div class="dash-section">
+        <h3 class="dash-subtitle">Hows your mood today?</h3>
+        <div class="mood-row">
+          {% for m in moods %}
+          <button type="button" class="mood-tile" aria-pressed="false">
+            <span class="mood-label">{{ m }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Routine -->
+      <div class="dash-section">
+        <h3 class="dash-subtitle">Your Routine:</h3>
+
+        <!-- Small transparent + (like the items below) -->
+        <button
+          class="routine-plus"
+          id="addBtn"
+          aria-expanded="false"
+          aria-controls="addMenu"
+          type="button">
+          <span class="plus-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Dropdown styled like “Sync It” -->
+        <div id="addMenu" class="sync-menu" hidden>
+          <label class="sync-item"><input type="checkbox" name="routine" value="sleep_sounds"><span>Sleep Sounds</span></label>
+          <label class="sync-item"><input type="checkbox" name="routine" value="temperature"><span>Temperature</span></label>
+          <label class="sync-item"><input type="checkbox" name="routine" value="lights"><span>Lights</span></label>
+          <label class="sync-item"><input type="checkbox" name="routine" value="blinds"><span>Blinds</span></label>
+          <label class="sync-item"><input type="checkbox" name="routine" value="alarms"><span>Alarms</span></label>
+
+          <div class="sync-actions">
+            <button class="btn-secondary" type="button" id="syncCancel">Cancel</button>
+            <button class="btn-primary" type="button" id="syncApply">Apply</button>
+          </div>
+        </div>
+
+        <ul class="routine-list" id="routineList">
+          {% for item in routine %}
+          <li class="routine-item">
+            <span class="plus-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="routine-text">{{ item }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Mood toggle
+  document.querySelectorAll('.mood-tile').forEach(btn => {
+    const toggle = () => {
+      const on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+    };
+    btn.addEventListener('click', toggle, {passive:true});
+    btn.addEventListener('keydown', e => { if (e.key===' '||e.key==='Enter'){ e.preventDefault(); toggle(); }});
+  });
+
+  // Routine dropdown (Sync It style)
+  const addBtn = document.getElementById('addBtn');
+  const addMenu = document.getElementById('addMenu');
+  const routineList = document.getElementById('routineList');
+  const cancelBtn = document.getElementById('syncCancel');
+  const applyBtn  = document.getElementById('syncApply');
+
+  addBtn.addEventListener('click', () => {
+    const open = addBtn.getAttribute('aria-expanded') === 'true';
+    addBtn.setAttribute('aria-expanded', String(!open));
+    addMenu.hidden = open;
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    addMenu.hidden = true;
+    addBtn.setAttribute('aria-expanded', 'false');
+  });
+
+  applyBtn.addEventListener('click', () => {
+    addMenu.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+      const li = document.createElement('li');
+      li.className = 'routine-item';
+      li.innerHTML = `
+        <span class="plus-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="routine-text">${cb.nextElementSibling.textContent}</span>
+      `;
+      routineList.appendChild(li);
+      cb.checked = false;
+    });
+    addMenu.hidden = true;
+    addBtn.setAttribute('aria-expanded', 'false');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!addBtn.contains(e.target) && !addMenu.contains(e.target)) {
+      addMenu.hidden = true;
+      addBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
+{% endblock %}

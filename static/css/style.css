@@ -1,0 +1,861 @@
+/* ===== General Layout ===== */
+body.theme-dark {
+  margin: 0;
+  background: #0b0b0b;
+  color: white;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+/* --- Home splash + scroll reveals --- */
+#home .splash{
+  min-height: 72vh;
+  display:grid;
+  place-items:center;
+  padding: clamp(24px, 6vh, 56px) 0 0;
+}
+.splash-logo{
+ width: clamp(320px, 40vw, 600px);
+  height: auto;
+  filter: drop-shadow(0 10x 28px rgba(0,0,0,.45));
+  opacity: 0;                 /* plays nice with .reveal */
+  transform: translateY(18px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.splash.in .splash-logo{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.canvas{ padding-top: 8px; }
+/* generic reveal for home sections (scoped to #home) */
+#home [data-reveal]{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s ease, transform .65s ease;
+  will-change: opacity, transform;
+}
+#home [data-reveal].in{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* a little spacing rhythm for chunks */
+#home .chunk{ padding: clamp(18px, 3.5vh, 40px) 0; }
+
+
+/* ===== Topbar ===== */
+.topbar {
+  background: #181818;
+  border-bottom: 1px solid #222;
+}
+.nav-wrap {
+  width: min(1200px, 94vw);
+  margin: 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nav-logo {
+  height: 80px;        /* or whatever size you want */
+  width: auto;
+  display: block;
+  object-fit: contain; /* ensures it scales nicely */
+  transform: scale(1.1); /* optional extra enlargement */
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  color: #7d4cff;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 600;
+}
+.nav-links a:hover { text-decoration: underline; }
+
+/* ===== Purple Canvas (shared layout) ===== */
+.canvas {
+  width: calc(100vw - 4vw);
+  min-height: calc(100vh - 120px);
+  margin: 0 auto;
+  background: #4b1fae;
+  border: 8px solid #000;
+  border-radius: 30px;
+  box-shadow: 0 22px 48px rgba(0,0,0,.55),
+              inset 0 0 0 1px rgba(255,255,255,.05);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.home-pad {
+  width: min(1100px, 90%);
+  padding: clamp(24px, 4vw, 48px);
+}
+
+/* ===== Home Page ===== */
+.center { text-align: center; }
+.chunk { background: transparent; padding: 24px 0; }
+.hero-title {
+  font-size: clamp(36px, 7vw, 88px);
+  line-height: 1.1;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+}
+.hero-sub {
+  font-size: clamp(16px, 2.3vw, 24px);
+  color: #e8dcff;
+  opacity: .9;
+  margin-top: 14px;
+}
+.hero-scrollhint {
+  margin-top: 20px;
+  opacity: .7;
+  font-weight: 600;
+}
+.chunk-title { font-size: 32px; font-weight: 700; margin: 10px 0; color: #fff; }
+.chunk-text, .bullets li { color: #f2eaff; line-height: 1.5; }
+
+/* Two-column grid */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 2.6vw, 24px);
+}
+.card {
+  background: rgba(0,0,0,.16);
+  border-radius: 16px;
+  padding: clamp(14px, 2.6vw, 22px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+}
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 2.6vw, 24px);
+}
+.stat {
+  background: rgba(0,0,0,.16);
+  border-radius: 16px;
+  padding: clamp(14px, 2.4vw, 22px);
+  text-align: center;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.stat-num { font-size: clamp(22px, 3.6vw, 36px); font-weight: 800; color: #fff; }
+.stat-label { color: #e9dcff; }
+
+/* CTA button */
+.cta-btn {
+  display: inline-block;
+  background: #fff;
+  color: #2a0c6a;
+  font-weight: 800;
+  padding: 14px 22px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+
+/* ===== Getting Started Page ===== */
+.canvas-content {
+  display: grid;
+  gap: clamp(36px, 6vh, 72px);
+  place-items: start center;
+  width: min(900px, 80%);
+  padding-top: 10vh;
+}
+.start-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 14px;
+  transition: transform .15s, filter .15s;
+  background: transparent;
+  border: none;
+}
+.start-option:hover { transform: translateY(-2px); filter: brightness(1.08); cursor: pointer; }
+.start-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,.25);
+  border-radius: 12px;
+  color: #c8b6ff;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.start-label { font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; color: #fff; }
+.caret { margin-left: 6px; opacity: .9; }
+
+/* Dropdown */
+.sync-menu {
+  margin-top: 10px;
+  background: rgba(0,0,0,.22);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+}
+.sync-item { display: flex; align-items: center; gap: 10px; padding: 6px 4px; color: #fff; }
+.sync-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px; }
+.btn-secondary { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 8px 12px; }
+.btn-primary { background: #fff; color: #2a0c6a; border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 800; }
+
+/* Reveal animations */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.delay-100 { transition-delay: .1s; } .delay-200 { transition-delay: .2s; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nav-logo { height: 34px; }
+  .canvas { height: calc(100vh - 110px); }
+  .grid-2, .stats-row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Create It (survey) ---------- */
+.create-wrap{
+  position: relative;
+  width: min(1100px, 90%);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px);
+  min-height: calc(100vh - 160px);       /* keeps card centered nicely */
+  display: grid;
+  grid-template-rows: 1fr auto;          /* card + bottom controls */
+  align-items: center;
+}
+
+.survey-card{
+  background: #e9e2ef;                   /* light lavender card */
+  color: #2a0c6a;
+  width: min(880px, 92%);
+  border-radius: 18px;
+  padding: clamp(22px, 3.8vw, 40px);
+  margin: 0 auto;
+  box-shadow: 0 16px 36px rgba(0,0,0,.40),
+              inset 0 0 0 1px rgba(0,0,0,.05);
+}
+
+.survey-q{
+  margin: 0 0 clamp(18px, 2.6vw, 26px);
+  font-weight: 800;
+  line-height: 1.14;
+  color: #3d1a88;
+  font-size: clamp(26px, 4.6vw, 44px);   /* big like the mock */
+}
+
+.survey-options{
+  display: grid;
+  gap: clamp(12px, 1.8vw, 18px);
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.opt{
+  display: grid;
+  grid-template-columns: 28px 1fr;       /* checkbox + label */
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(18px, 2.6vw, 28px);
+  color: #3d1a88;
+}
+.opt input[type="checkbox"]{
+  width: 22px; height: 22px;
+  accent-color: #4b1fae;                 /* theme purple */
+}
+
+/* Bottom area: dots left, chevrons right */
+.survey-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  margin-top: clamp(18px, 3vh, 28px);
+}
+
+.page-dots{ display:flex; gap:10px; padding-left: 6px; }
+.dot{
+  width: 14px; height: 14px;
+  border-radius: 4px;                    /* rounded squares like screenshot */
+  background: rgba(255,255,255,.5);
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+.dot.active{ background: #fff; }
+
+.survey-nav{ display:flex; gap:16px; }
+.nav-arrow{
+  width: clamp(40px, 4vw, 56px);
+  height: clamp(40px, 4vw, 56px);
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  display: grid; place-items: center;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,.45));
+  transition: transform .15s ease;
+}
+.nav-arrow svg{ width:100%; height:100%; }
+.nav-arrow:hover{ transform: translateY(-2px) scale(1.04); }
+
+/* Small screens */
+@media (max-width: 900px){
+  .survey-card{ width: 100%; }
+}
+
+
+/* ===== Dashboard ===== */
+.dash-wrap{
+  width:min(1200px,92%);
+  margin:0 auto;
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.dash-card{
+  background:#441e9d;               /* deep purple inside canvas */
+  border-radius:22px;
+  padding: clamp(20px, 4vw, 44px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 12px 28px rgba(0,0,0,.35);
+  color:#fff;
+}
+
+.dash-greet{
+  font-size: clamp(18px, 2.2vw, 26px);
+  font-weight: 600;
+  margin-bottom: clamp(16px, 2.5vw, 28px);
+}
+
+.dash-score{
+  text-align:center;
+  margin-bottom: clamp(26px, 5vh, 40px);
+}
+.dash-score-title{
+  font-size: clamp(20px, 2.6vw, 28px);
+  margin: 0 0 16px;
+}
+
+.score-ring{
+  width: clamp(140px, 18vw, 210px);
+  height: clamp(140px, 18vw, 210px);
+  border-radius:50%;
+  margin: 0 auto 18px;
+  background:#fff;
+  display:grid; place-items:center;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+}
+.score-num{
+  color:#6c2cf0;
+  font-weight:800;
+  font-size: clamp(36px, 6vw, 60px);
+}
+
+.dash-metrics{
+  display:grid;
+  gap:8px;
+  margin-top: 10px;
+  color:#f4ecff;
+  opacity:.95;
+  font-size: clamp(14px, 1.8vw, 16px);
+}
+.dash-reco{
+  max-width: 700px;
+  margin: clamp(16px, 2.4vw, 22px) auto 0;
+  color:#e9ddff;
+  line-height:1.5;
+  text-align:center;
+}
+
+/* Section titles */
+.dash-section{ margin-top: clamp(22px, 4vh, 36px); }
+.dash-subtitle{
+  font-size: clamp(16px, 2.2vw, 22px);
+  font-weight: 600;
+  margin: 0 0 clamp(12px, 2vh, 18px);
+}
+
+/* Moods */
+.mood-row{
+  display:flex; flex-wrap:wrap;
+  gap: clamp(14px, 2.5vw, 32px);
+  justify-content: space-between;
+  max-width: 780px;
+}
+.mood-tile{
+  width: clamp(90px, 12vw, 120px);
+  height: clamp(74px, 9vw, 92px);
+  background:#efe8f7;
+  border:0; border-radius:12px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.25);
+  color:#2a0c6a; font-weight:600;
+  display:grid; place-items:center;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s;
+}
+.mood-tile:hover{ transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,.32); }
+.mood-tile[aria-pressed="true"]{ background:#fff; }
+
+/* Routine */
+.routine-list{
+  list-style:none; margin: 0; padding: 0;
+  display:grid; gap: 14px;
+  max-width: 900px;
+}
+.routine-item{ display:flex; align-items:center; gap: 12px; }
+.plus-icon{
+  flex:0 0 auto;
+  width: 22px; height: 22px; color:#fff;
+  opacity:.85;
+}
+.plus-icon svg{ width:100%; height:100%; }
+.routine-text{
+  font-size: clamp(14px, 1.9vw, 18px);
+  color:#f7f2ff;
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px){
+  .mood-row{ justify-content:flex-start; }
+}
+/* --- Mood buttons: clickable/selected --- */
+.mood-tile{
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mood-tile[aria-pressed="true"]{
+  background:#ffffff;
+  box-shadow: 0 12px 24px rgba(0,0,0,.32), inset 0 0 0 2px rgba(76, 29, 149, .35);
+  transform: translateY(-2px);
+}
+
+/* --- Add control + dropdown --- */
+.add-row{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+  margin: 6px 0 16px;
+}
+.add-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.35);
+  color:#fff;
+  padding: 8px 12px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.25);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.add-btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.32);
+  background: rgba(255,255,255,.04);
+}
+.add-label{ font-weight: 600; }
+
+.add-menu{
+  position: relative;
+  z-index: 2;
+  background: #efe8f7;
+  color: #2a0c6a;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 14px 28px rgba(0,0,0,.35);
+}
+.add-item{
+  display:block;
+  width:100%;
+  text-align:left;
+  background: transparent;
+  border:0;
+  padding:10px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.add-item:hover{ background: rgba(76, 29, 149, .10); }
+
+/* If you want the menu to float under the button inline */
+.add-row { position: relative; }
+#addMenu{
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 220px;
+}
+/* --- Mood buttons: clickable/selected --- */
+.mood-tile{
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mood-tile[aria-pressed="true"]{
+  background:#ffffff;
+  box-shadow: 0 12px 24px rgba(0,0,0,.32), inset 0 0 0 2px rgba(76, 29, 149, .35);
+  transform: translateY(-2px);
+}
+
+/* --- Add control + dropdown --- */
+.add-row{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+  margin: 6px 0 16px;
+}
+.add-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.35);
+  color:#fff;
+  padding: 8px 12px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.25);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.add-btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.32);
+  background: rgba(255,255,255,.04);
+}
+.add-label{ font-weight: 600; }
+
+.add-menu{
+  position: relative;
+  z-index: 2;
+  background: #efe8f7;
+  color: #2a0c6a;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 14px 28px rgba(0,0,0,.35);
+}
+.add-item{
+  display:block;
+  width:100%;
+  text-align:left;
+  background: transparent;
+  border:0;
+  padding:10px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.add-item:hover{ background: rgba(76, 29, 149, .10); }
+
+/* If you want the menu to float under the button inline */
+.add-row { position: relative; }
+#addMenu{
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 220px;
+}
+/* Small transparent "+" button like lower routine icons */
+.routine-plus {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  margin-bottom: 10px;
+}
+.routine-plus:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+.routine-plus .plus-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: #fff;
+}
+
+/* Reuse same dropdown style as “Sync It” */
+.sync-menu {
+  background: #4b1fae;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: absolute;
+  z-index: 5;
+  margin-top: 10px;
+}
+.sync-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 16px;
+}
+.sync-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+.btn-primary, .btn-secondary {
+  border: none;
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary {
+  background: #fff;
+  color: #4b1fae;
+}
+.btn-secondary {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+.btn-primary:hover, .btn-secondary:hover {
+  opacity: 0.9;
+}
+/* Fix small transparent "+" button (match smaller icons) */
+.routine-plus {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;   /* smaller button width */
+  height: 42px;  /* smaller button height */
+  margin: 8px 0;
+  padding: 0;
+}
+.routine-plus:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.routine-plus .plus-icon svg {
+  width: 24px;   /* smaller icon size */
+  height: 24px;
+  stroke: #fff;
+  fill: none;
+}
+/* --- Visibility control for dropdowns (no JS changes required) --- */
+
+/* Respect [hidden] on any menu */
+.sync-menu[hidden],
+#addMenu[hidden] {
+  display: none !important;
+}
+
+/* Base hidden state (anim-friendly) */
+.sync-wrap { position: relative; }
+.sync-wrap .sync-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+
+  opacity: 0;
+  transform: translateY(6px) scale(.98);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+/* Show the "Sync It" dropdown when its button is expanded */
+#syncBtn[aria-expanded="true"] + .sync-menu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Dashboard “Add” dropdown anchored under the + button */
+.add-row { position: relative; }
+#addMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+
+  opacity: 0;
+  transform: translateY(6px) scale(.98);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+/* Show the Add menu when either the row or button carries aria-expanded="true" */
+.add-row[aria-expanded="true"] #addMenu,
+#addBtn[aria-expanded="true"] ~ #addMenu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Keep z-order safely above purple panel */
+.sync-menu, #addMenu { z-index: 40; }
+
+/* (Optional) Consistent menu width per page */
+.start-card .sync-menu { width: min(420px, 86vw); left: 50%; transform: translateX(-50%) translateY(6px) scale(.98); }
+#syncBtn[aria-expanded="true"] + .sync-menu { transform: translateX(-50%) translateY(0) scale(1); }
+
+.canvas.dashboard .sync-wrap .sync-menu { left: 0; transform: translateY(6px) scale(.98); }
+.canvas.dashboard #syncBtn[aria-expanded="true"] + .sync-menu { transform: translateY(0) scale(1); }
+/* === Align top "+" Add button above the routine list === */
+.add-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
+  position: relative;
+  flex-direction: column; /* Stack "+" and dropdown vertically */
+  align-items: flex-start; /* Match left edge of routine icons */
+}
+
+/* Make the plus visually line up with routine plus icons */
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #fff;
+  opacity: 0.8;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  padding: 0;
+  margin-left: 2px; /* small alignment nudge */
+}
+
+.add-btn:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* Ensure dropdown appears right below the plus */
+#addMenu {
+  top: calc(100% + 8px);
+  left: 0;
+}
+/* --- Align the top "+" with the routine items --- */
+
+/* 1) Use one consistent size for every plus glyph (top + and list items) */
+:root { --plus-size: 28px; }    /* tweak to 26–30px if you want larger/smaller */
+
+.routine-plus {                 /* top "+" button */
+  width: var(--plus-size);
+  height: var(--plus-size);
+  padding: 0;
+  margin: 0;                   /* remove stray offsets */
+  opacity: .85;
+}
+.routine-plus .plus-icon svg {
+  width: var(--plus-size);
+  height: var(--plus-size);
+  stroke: #fff;
+  fill: none;
+}
+
+/* Make the list-item icons the same visual size */
+.routine-item .plus-icon {
+  width: var(--plus-size);
+  height: var(--plus-size);
+}
+.routine-item .plus-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: #fff;
+  fill: none;
+}
+
+/* 2) Put the top "+" on the same x as the list icons */
+.add-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;          /* no left margin */
+  padding-left: 0;
+  position: relative;
+  /* micro-adjustment: nudge left/right until it visually matches your lower pluses */
+  --add-offset: -4px;        /* try -6px or -2px if your screen needs a hair more/less */
+  transform: translateX(var(--add-offset));
+}
+
+/* Keep the plus small and centered */
+.add-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--plus-size);
+  height: var(--plus-size);
+  padding: 0;
+  margin: 0;
+  opacity: .85;
+  transition: opacity .2s ease, transform .15s ease;
+}
+.add-btn:hover { opacity: 1; transform: translateY(-1px); }
+
+/* 3) Ensure the dropdown still appears directly under the "+" */
+#addMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+}
+/* Slightly lift the top "+" button under "Your Routine:" */
+.dash-card .add-row {
+  margin-top: -8px;   /* move it upward */
+  margin-bottom: 10px;
+}
+
+/* Keep icon spacing below consistent */
+.dash-card .routine-item {
+  margin-top: 6px;
+}
+/* Fine-tune vertical alignment of the top "+" under "Your Routine:" */
+.dash-card .add-row {
+  margin-top: -16px;   /* move it a bit higher (previously -8px) */
+  margin-bottom: 8px;
+}
+
+.dash-card .routine-item {
+  margin-top: 6px;
+}
+/* Pixel-perfect alignment for top "+" under "Your Routine:" */
+.dash-card .add-row {
+  margin-top: -20px;   /* raised just a few more pixels */
+  margin-bottom: 6px;
+}
+
+.dash-card .routine-item {
+  margin-top: 8px; /* keeps spacing even below */
+}
+/* Align top "+" icon perfectly with the others */
+.dash-card .add-row {
+  margin-top: -20px;
+  margin-bottom: 6px;
+  margin-left: -4px;   /* shift it a bit left */
+}
+
+.dash-card .routine-item {
+  margin-top: 8px;
+}
+/* Fine-tuned horizontal alignment for the top "+" */
+.dash-card .add-row {
+  margin-top: -20px;
+  margin-bottom: 6px;
+  margin-left: -10px;   /* move a bit more left (previously -4px) */
+}
+
+.dash-card .routine-item {
+  margin-top: 8px;
+}
+
